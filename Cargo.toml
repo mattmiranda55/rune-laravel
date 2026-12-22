@@ -1,0 +1,26 @@
+[package]
+name = "rune-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Run a Laravel for Rust application behind a Rune desktop UI."
+repository = "https://github.com/mattmiranda55/rune-laravel"
+license = "MIT"
+publish = false
+
+[dependencies]
+laravel-rust = { version = "0.4", default-features = false }
+# `full-runtime` is the smallest feature with `AppSpec::setup` and `poll`, which the bridge needs.
+rune = { git = "https://github.com/anomalyco/rune", rev = "853ea709c1686806f5f3b7a5880ce0e8cf370fe0", default-features = false, features = ["full-runtime"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "853ea709c1686806f5f3b7a5880ce0e8cf370fe0" }
+tokio = { version = "1", features = ["macros"] }
+tracing-subscriber = "0.3"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
