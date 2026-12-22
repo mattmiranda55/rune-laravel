@@ -17,7 +17,7 @@ rune = { git = "https://github.com/anomalyco/rune", rev = "853ea709c1686806f5f3b
 rune-laravel = { git = "https://github.com/mattmiranda55/rune-laravel", rev = "<commit>" }
 ```
 
-It needs Rust 1.99.1, and on Linux `libxkbcommon-dev` and `libwayland-dev`.
+It needs Rust 1.99.1.
 
 ## Example
 
@@ -74,6 +74,8 @@ fn main() -> Result<(), StartError> {
 Each call returns a `Call` with `abort()` and `is_finished()`. Dropping it doesn't cancel the work.
 
 If `work` panics, the panic is logged with `tracing::error!`, the call stops being pending, and `done` never runs. Return a `Result` from `work` to show failures.
+
+`Backend` doesn't install a logger. To see these errors and Laravel's own logs, keep the guard from `backend.app().init_logging()` in `main`.
 
 ## Threading rules
 
